@@ -11,10 +11,10 @@
 
     <style>
         :root {
-            --primary: #4F46E5; /* Indigo */
-            --tech: #059669;    /* Emerald */
-            --design: #DB2777;  /* Pink */
-            --biz: #D97706;     /* Amber */
+            --primary: #4F46E5; /* Indigo - Management */
+            --tech: #059669;    /* Emerald - Tech */
+            --design: #DB2777;  /* Pink - Design */
+            --biz: #D97706;     /* Amber - Qualité/Marketing */
             --dark: #111827;
             --light: #F3F4F6;
             --white: #ffffff;
@@ -112,16 +112,17 @@
         /* Gantt Section Styles */
         .gantt-container {
             background: white;
-            padding: 25px;
+            padding: 30px;
             border-radius: 12px;
             box-shadow: var(--card-shadow);
             margin-bottom: 40px;
-            overflow-x: auto;
+            overflow: hidden; /* Clean borders */
         }
         
-        /* Personnalisation Mermaid via CSS */
+        /* Personnalisation fine du Gantt pour l'aligner avec le design */
         .gantt-container svg {
             font-family: 'Inter', sans-serif !important;
+            max-width: 100%;
         }
 
         /* Matrice Table */
@@ -312,34 +313,47 @@
         <section id="gantt">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                 <h2>Planning Stratégique (18 Mois)</h2>
-                <span class="role-badge" style="background:#EEF2FF; color:#4F46E5;">Jan 2024 - Juin 2025</span>
+                <div style="display:flex; gap:10px; font-size:0.8rem;">
+                    <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; background:#4F46E5; border-radius:50%;"></span> Pilotage</span>
+                    <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; background:#DB2777; border-radius:50%;"></span> Design</span>
+                    <span style="display:flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; background:#059669; border-radius:50%;"></span> Tech</span>
+                </div>
             </div>
             <div class="gantt-container">
                 <div class="mermaid">
                     gantt
-                    title Planning SmartLux Fridge
                     dateFormat  YYYY-MM-DD
                     axisFormat  %b %y
+                    tickInterval 2month
                     
-                    section Phase 1 : POC (M1-M6)
-                    Cadrage, Budget & Roadmap (Alexandre, Camille) :active, a1, 2024-01-01, 30d
-                    Étude Marché & User Research (Camille, Lucas)  :a2, after a1, 30d
-                    UX/UI Wireframes & Maquettes (Léa)             :crit, a3, after a2, 45d
-                    Architecture IoT & Choix Hardware (Thomas, Sophie) :crit, a4, after a1, 60d
-                    Dev Mobile MVP (Karim)                         :a5, after a3, 60d
-                    
-                    section Phase 2 : Prototype (M7-M12)
-                    Conception PCB Custom (Sophie)                 :crit, b1, 2024-07-01, 90d
-                    Dev IA Embarquée & Edge (Thomas)               :crit, b2, 2024-07-01, 100d
-                    Intégration Hardware/Software (Thomas, Sophie) :b3, after b1, 60d
-                    Dev App Complète & Sync (Karim)                :b4, after a5, 120d
-                    Tests Qualité & Protocoles (Émilie)            :b5, after b3, 45d
-                    
-                    section Phase 3 : Indus. (M13-M18)
-                    Certifications CE/RoHS (Émilie, Sophie)        :crit, c1, 2025-01-01, 90d
-                    Design Final UI & Packaging (Léa, Lucas)       :c2, after b4, 60d
-                    Campagne Marketing & Lancement (Lucas)         :c3, 2025-03-01, 90d
-                    Mise en Production & Logistique (Alexandre)    :c4, after c1, 60d
+                    %% Définition des jalons verticaux pour structurer le temps
+                    section Jalons Clés
+                    Fin Phase POC       : milestone, m1, 2024-06-30, 0d
+                    Fin Prototype       : milestone, m2, 2024-12-31, 0d
+                    Lancement Marché    : milestone, m3, 2025-06-30, 0d
+
+                    section Pilotage & Produit
+                    Cadrage & Budget (Alex)       :         task_man1, 2024-01-01, 45d
+                    User Research (Camille)       :         task_man2, after task_man1, 45d
+                    Suivi Proto & Tests (Alex)    :         task_man3, 2024-09-01, 90d
+                    Coordination Indus (Alex)     :         task_man4, 2025-01-01, 120d
+
+                    section Design & UX
+                    Wireframes UX (Léa)           :         task_des1, after task_man1, 60d
+                    UI Design System (Léa)        :         task_des2, after task_des1, 60d
+                    Packaging Experience (Léa)    :         task_des3, 2025-02-01, 60d
+
+                    section Tech & Hardware
+                    Choix Architecture IoT (Thomas) :       task_tech1, 2024-02-01, 60d
+                    Dev Mobile MVP (Karim)          :       task_tech2, 2024-04-01, 90d
+                    Conception PCB (Sophie)         :crit,  task_tech3, 2024-06-01, 120d
+                    Dev IA & Edge (Thomas)          :       task_tech4, 2024-07-01, 120d
+                    Intégration Finale (Team Tech)  :crit,  task_tech5, after task_tech3, 60d
+
+                    section Qualité & Marketing
+                    Plan de Tests (Émilie)          :       task_biz1, 2024-10-01, 60d
+                    Certifications CE (Émilie)      :crit,  task_biz2, 2025-01-01, 90d
+                    Campagne Lancement (Lucas)      :       task_biz3, 2025-03-01, 90d
                 </div>
             </div>
         </section>
@@ -654,23 +668,36 @@
     </main>
 
     <script>
-        // Init Mermaid for Gantt
+        // Init Mermaid for Gantt with CLEAN theme
         mermaid.initialize({
             startOnLoad: true,
             theme: 'base',
             themeVariables: {
-                primaryColor: '#4F46E5',
+                // Mapping des couleurs du design system
+                primaryColor: '#4F46E5',    // Management (Indigo)
                 primaryTextColor: '#fff',
                 primaryBorderColor: '#4F46E5',
-                lineColor: '#059669',
-                secondaryColor: '#DB2777',
-                tertiaryColor: '#fff'
+                
+                lineColor: '#CBD5E1',       // Lignes de grille plus douces
+                secondaryColor: '#DB2777',  // Design (Pink) - utilisé pour les barres secondaires
+                tertiaryColor: '#ffffff',   // Background
+                
+                // Couleurs spécifiques pour les sections (mappées manuellement via CSS ou ordre)
+                taskText: '#1e293b',
+                taskBorderColor: 'transparent',
+                
+                // Pour les jalons
+                milestoneColor: '#D97706',
+                milestoneBorderColor: '#D97706'
             },
             gantt: {
-                fontSize: 14,
-                barHeight: 30,
-                barGap: 6,
-                topPadding: 50,
+                fontSize: 13,
+                barHeight: 24,
+                barGap: 8,
+                topPadding: 60,
+                leftPadding: 75,
+                gridLineStartPadding: 35,
+                numberSectionStyles: 3 // Utilise jusqu'à 3 styles de section alternés
             }
         });
 
@@ -726,6 +753,25 @@
             });
         }
     </script>
+    
+    <style>
+        /* Couleurs forcées pour correspondre aux catégories */
+        /* Section 0: Pilotage (Indigo) */
+        .gantt-container .section-0 rect { fill: #4F46E5 !important; stroke: none !important; }
+        /* Section 1: Design (Pink) */
+        .gantt-container .section-1 rect { fill: #DB2777 !important; stroke: none !important; }
+        /* Section 2: Tech (Emerald) */
+        .gantt-container .section-2 rect { fill: #059669 !important; stroke: none !important; }
+        /* Section 3: Biz (Amber) */
+        .gantt-container .section-3 rect { fill: #D97706 !important; stroke: none !important; }
+        
+        /* Jalons */
+        .milestone { fill: #111827 !important; }
+        
+        /* Grid Text */
+        .taskText { font-weight: 500 !important; fill: #334155 !important; }
+        .gridSource { font-weight: 700 !important; font-size: 14px !important; fill: #1e293b !important; }
+    </style>
    
 </body>
 </html>
